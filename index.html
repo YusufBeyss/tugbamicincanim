@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Tuğba hanim ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* 🌱 SAP */
+.stem {
+    position: absolute;
+    bottom: 0;
+    width: 6px;
+    height: 0;
+    background: green;
+    animation: growStem 2s forwards;
+}
+
+@keyframes growStem {
+    to {
+        height: 200px;
+    }
+}
+
+/* 🌼 ÇİÇEK */
+.flower {
+    position: absolute;
+    bottom: 200px;
+    font-size: 0px;
+    animation: bloom 1.5s forwards;
+    animation-delay: 2s;
+}
+
+@keyframes bloom {
+    to {
+        font-size: 70px;
+    }
+}
+
+/* Soru kutusu */
+.container {
+    display: none;
+    z-index: 2;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+}
+
+/* 🎆 Havai fişek */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s linear forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="stem"></div>
+<div class="flower">🌼</div>
+
+<div class="container" id="questionBox">
+    <h1>Tuğba hanim ❤️</h1>
+    <p>Beni seviyor musun aceba?</p>
+    <button id="yesBtn">Evet</button>
+    <button id="noBtn">Hayır</button>
+</div>
+
+<div class="container" id="finalText">
+    <h1>sen sevionda biz sevmiozmu yav Tuğbam ❤️</h1>
+</div>
+
+<script>
+const questionBox = document.getElementById("questionBox");
+const finalText = document.getElementById("finalText");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+let scale = 1;
+
+// 🌼 animasyon bitince soru gelsin
+setTimeout(() => {
+    questionBox.style.display = "block";
+}, 3500);
+
+// ❌ hayır → evet büyüsün
+noBtn.onclick = () => {
+    scale += 2;
+    yesBtn.style.transform = "scale(" + scale + ")";
+};
+
+// ✅ evet → final + havai fişek
+yesBtn.onclick = () => {
+    questionBox.style.display = "none";
+    finalText.style.display = "block";
+
+    setInterval(createFirework, 300);
+};
+
+// 🎆 havai fişek efekti
+function createFirework() {
+    for(let i = 0; i < 30; i++){
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+
+        const x = (Math.random() - 0.5) * 600 + "px";
+        const y = (Math.random() - 0.5) * 600 + "px";
+
+        fw.style.setProperty('--x', x);
+        fw.style.setProperty('--y', y);
+
+        fw.style.left = "50%";
+        fw.style.top = "50%";
+
+        document.body.appendChild(fw);
+
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
